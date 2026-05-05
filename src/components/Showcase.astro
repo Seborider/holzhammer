@@ -1,0 +1,106 @@
+---
+const items = [
+  { cls: 'sc-1', cx: '40%', cy: '55%', shade: 'oklch(0.82 0.04 70)', tag: 'Platzhalter · Porzellan-Service', title: 'Feines Porzellan', cat: 'Tisch', desc: 'Kaffee-, Speise- und Frühstücksservice — von klassisch bis modern.', delay: '' },
+  { cls: 'sc-2', cx: '60%', cy: '40%', shade: 'oklch(0.55 0.08 45)', tag: 'Platzhalter · Kupferpfanne', title: 'Gusspfannen', cat: 'Küche', desc: 'Schmiedeeisen, Guss, Kupfer. Wir beraten bei der Wahl fürs Leben.', delay: 'd1' },
+  { cls: 'sc-3', cx: '30%', cy: '65%', shade: 'oklch(0.72 0.05 140)', tag: 'Platzhalter · Karaffen & Gläser', title: 'Gläser & Karaffen', cat: 'Tisch', desc: 'Sekt, Wein, Wasser — für jeden Anlass das passende Glas.', delay: 'd2' },
+  { cls: 'sc-4', cx: '55%', cy: '50%', shade: 'oklch(0.45 0.04 60)', tag: 'Platzhalter · Grill & Outdoor', title: 'Grill & Garten', cat: 'Freizeit', desc: 'Kugelgrills, Zubehör, Thermometer — für den perfekten Sonntags-Braten.', delay: 'd3' },
+  { cls: 'sc-5', cx: '50%', cy: '45%', shade: 'oklch(0.85 0.03 80)', tag: 'Platzhalter · Kerzen & Deko', title: 'Wohn-Accessoires', cat: 'Deko', desc: 'Kerzen, Bilder, Spiegel und die kleinen Dinge, die ein Zuhause machen.', delay: 'd2' },
+  { cls: 'sc-6', cx: '40%', cy: '60%', shade: 'oklch(0.68 0.1 45)', tag: 'Platzhalter · Kaffeemaschine', title: 'Kaffeewelt', cat: 'Küche', desc: 'Vom Handfilter bis zum Vollautomaten. Probieren vor Ort möglich.', delay: 'd3' },
+  { cls: 'sc-7', cx: '50%', cy: '50%', shade: 'oklch(0.6 0.06 140)', tag: 'Platzhalter · Schulbedarf', title: 'Brotdosen', cat: 'Kinder', desc: 'Auslaufsicher, schön gestaltet, schultauglich.', delay: 'd4' },
+];
+---
+<section class="max-w-page mx-auto" style="padding: 140px 32px;">
+  <div class="section-head">
+    <div class="lead reveal">
+      <span class="num">§ 04 — Sortiment im Detail</span>
+      Ein kleiner Blick in unsere Regale. Fotografien einiger Lieblingsstücke aus dem Haus.
+    </div>
+    <h2 class="reveal d1">
+      Dinge, die <em>bleiben.</em>
+    </h2>
+  </div>
+
+  <div class="showcase">
+    {items.map((it) => (
+      <div class={`sc-item ${it.cls} reveal ${it.delay}`}>
+        <div class="ph" style={`--cx:${it.cx};--cy:${it.cy};--shade:${it.shade}`}>
+          <div class="ph-tag">{it.tag}</div>
+        </div>
+        <div class="sc-caption">
+          <span class="t">{it.title}</span>
+          <span class="c">{it.cat}</span>
+        </div>
+        <div class="sc-desc">{it.desc}</div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .showcase {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 24px;
+  }
+  .sc-item { position: relative; }
+  .sc-item .ph {
+    aspect-ratio: 4/5;
+    background: oklch(0.91 0.028 72);
+    border: 1px solid oklch(0.85 0.02 72);
+    position: relative;
+    overflow: hidden;
+    transition: transform .6s cubic-bezier(.2,.7,.2,1);
+  }
+  .sc-item:hover .ph { transform: translateY(-8px); }
+  .sc-item .ph::before {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at var(--cx, 50%) var(--cy, 55%), var(--shade, oklch(0.72 0.06 50)) 0%, transparent 55%),
+      repeating-linear-gradient(135deg, transparent 0 12px, oklch(0.4 0.03 60 / .04) 12px 13px);
+  }
+  .sc-item .ph-tag {
+    position: absolute; left: 12px; bottom: 12px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 9px; letter-spacing: .15em; text-transform: uppercase;
+    color: oklch(0.58 0.015 60);
+    padding: 5px 8px;
+    background: color-mix(in oklab, oklch(0.985 0.012 85) 85%, transparent);
+    border: 1px solid oklch(0.85 0.02 72);
+  }
+  .sc-caption {
+    margin-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: baseline;
+  }
+  .sc-caption .t {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 20px; font-style: italic;
+  }
+  .sc-caption .c {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10px; letter-spacing: .15em;
+    color: oklch(0.58 0.015 60); text-transform: uppercase;
+  }
+  .sc-desc {
+    margin-top: 6px; font-size: 13px;
+    color: oklch(0.58 0.015 60);
+  }
+
+  .sc-1 { grid-column: 1 / span 5; margin-top: 0; }
+  .sc-2 { grid-column: 7 / span 4; margin-top: 80px; }
+  .sc-3 { grid-column: 2 / span 4; margin-top: 40px; }
+  .sc-4 { grid-column: 7 / span 5; margin-top: 0; }
+  .sc-5 { grid-column: 1 / span 4; margin-top: -40px; }
+  .sc-6 { grid-column: 6 / span 3; margin-top: 60px; }
+  .sc-7 { grid-column: 10 / span 3; margin-top: 120px; }
+
+  @media (max-width: 960px) {
+    .showcase { grid-template-columns: repeat(6, 1fr); }
+    .sc-1, .sc-2, .sc-3, .sc-4, .sc-5, .sc-6, .sc-7 {
+      grid-column: span 6; margin-top: 0;
+    }
+  }
+</style>

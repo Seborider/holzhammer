@@ -1,0 +1,175 @@
+---
+const Arrow = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" class="cat-arrow-svg"><path d="M3 8h10M9 4l4 4-4 4"/></svg>`;
+---
+<section id="sortiment" class="max-w-page mx-auto" style="padding: 140px 32px;">
+  <div class="section-head">
+    <div class="lead reveal">
+      <span class="num">§ 01 — Sortiment</span>
+      Drei Welten unter einem Dach. Alles, was eine gute Küche, einen schön gedeckten Tisch und entspannte Stunden im Freien ausmacht.
+    </div>
+    <h2 class="reveal d1">
+      Was Sie bei <em>uns</em> finden.
+    </h2>
+  </div>
+
+  <div class="cats">
+    <a class="cat tall reveal" href="#">
+      <div class="cat-vis v-terra"></div>
+      <div>
+        <div class="cat-num">01 / Küche</div>
+        <h3 class="cat-title">Küche &amp;<br/><em>Kochen</em></h3>
+      </div>
+      <div>
+        <p class="cat-desc">Vom Lieblings-Messer bis zum Dampfgarer — Kochwerkzeuge, die ein Leben lang halten.</p>
+        <div class="cat-tags">
+          <span>Pfannen</span><span>Töpfe</span><span>Messer</span><span>Mixer</span><span>Kaffee</span><span>Raclette</span>
+        </div>
+        <span class="cat-arrow">Sortiment ansehen<Fragment set:html={Arrow} /></span>
+      </div>
+    </a>
+
+    <a class="cat wide reveal d1" href="#">
+      <div class="cat-vis v-sage"></div>
+      <div>
+        <div class="cat-num">02 / Tisch</div>
+        <h3 class="cat-title">Tisch &amp; <em>Genuss</em></h3>
+      </div>
+      <div>
+        <p class="cat-desc">Porzellan, Glas, Besteck und Tischwäsche — für Sonntage und Werktage, für zwei und für viele.</p>
+        <span class="cat-arrow">Zum Porzellan<Fragment set:html={Arrow} /></span>
+      </div>
+    </a>
+
+    <a class="cat reveal d2" href="#">
+      <div class="cat-vis"></div>
+      <div>
+        <div class="cat-num">03 / Freizeit</div>
+        <h3 class="cat-title">Grill &amp; <em>Garten</em></h3>
+      </div>
+      <div>
+        <p class="cat-desc">Gartenmöbel, Grills, Zubehör — für die lange bayerische Sommerabend-Saison.</p>
+        <span class="cat-arrow">Entdecken<Fragment set:html={Arrow} /></span>
+      </div>
+    </a>
+
+    <a class="cat reveal d3" href="#">
+      <div class="cat-vis v-terra"></div>
+      <div>
+        <div class="cat-num">04 / Geschenke</div>
+        <h3 class="cat-title"><em>Geschenk-</em><br/>ideen</h3>
+      </div>
+      <div>
+        <p class="cat-desc">Hochzeit, Einzug, Geburtstag — wir helfen bei der Auswahl und packen auf Wunsch ein.</p>
+        <span class="cat-arrow">Beratung anfragen<Fragment set:html={Arrow} /></span>
+      </div>
+    </a>
+
+    <a class="cat full reveal d4" href="#">
+      <div>
+        <div class="cat-num">05 / Kinder</div>
+        <h3 class="cat-title">Für die Kleinen — <em>Brotdosen, Trinkflaschen, Kindergeschirr.</em></h3>
+      </div>
+      <div>
+        <p class="cat-desc" style="max-width:280px">Schultauglich und schön. Zum Schulanfang auch individuell mit Namen.</p>
+        <span class="cat-arrow">Schulstart 2026<Fragment set:html={Arrow} /></span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<style>
+  .cats {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 2px;
+    background: oklch(0.90 0.015 72);
+  }
+  .cat {
+    grid-column: span 4;
+    background: oklch(0.972 0.012 82);
+    padding: 48px 40px;
+    min-height: 380px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 40px;
+    position: relative;
+    overflow: hidden;
+    transition: background .5s cubic-bezier(.2,.7,.2,1);
+    cursor: pointer;
+  }
+  .cat:hover { background: oklch(0.945 0.018 78); }
+  .cat.wide { grid-column: span 8; }
+  .cat.tall { grid-row: span 2; min-height: 762px; }
+  .cat.full {
+    grid-column: span 12;
+    min-height: 200px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    background: oklch(0.22 0.015 60);
+    color: oklch(0.985 0.012 85);
+  }
+  .cat.full:hover { background: oklch(0.32 0.018 60); }
+  .cat.full .cat-num,
+  .cat.full .cat-desc { color: color-mix(in oklab, oklch(0.985 0.012 85) 70%, transparent); }
+  .cat.full .cat-arrow { color: oklch(0.985 0.012 85); }
+  .cat.full .cat-title { font-size: 28px; }
+
+  .cat-num {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px; letter-spacing: .2em;
+    color: oklch(0.58 0.015 60); text-transform: uppercase;
+  }
+  .cat-vis {
+    position: absolute;
+    inset: auto -10% -30% auto;
+    width: 70%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: oklch(0.91 0.028 72);
+    opacity: .6;
+    transition: transform .8s cubic-bezier(.2,.7,.2,1);
+  }
+  .cat:hover .cat-vis { transform: scale(1.15) translate(-10%, -10%); }
+  .cat-vis.v-sage { background: color-mix(in oklab, oklch(0.52 0.045 140) 25%, oklch(0.91 0.028 72)); }
+  .cat-vis.v-terra { background: color-mix(in oklab, oklch(0.58 0.12 45) 22%, oklch(0.91 0.028 72)); }
+
+  .cat-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 400;
+    font-size: 38px;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    position: relative;
+    z-index: 2;
+  }
+  .cat-title em { font-style: italic; color: oklch(0.42 0.018 60); }
+  .cat-desc {
+    font-size: 14px; color: oklch(0.42 0.018 60);
+    max-width: 340px; position: relative; z-index: 2; line-height: 1.6;
+  }
+  .cat-tags {
+    display: flex; gap: 6px; flex-wrap: wrap;
+    position: relative; z-index: 2; margin-top: 20px;
+  }
+  .cat-tags span {
+    font-size: 11px; padding: 4px 10px;
+    border: 1px solid oklch(0.85 0.02 72); border-radius: 999px;
+    color: oklch(0.58 0.015 60);
+  }
+  .cat-arrow {
+    position: relative; z-index: 2;
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 13px; margin-top: 24px;
+    color: oklch(0.48 0.11 42);
+  }
+  .cat-arrow :global(.cat-arrow-svg) { width: 16px; height: 16px; transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+  .cat:hover .cat-arrow :global(.cat-arrow-svg) { transform: translateX(6px); }
+
+  @media (max-width: 960px) {
+    .cats .cat { grid-column: span 12 !important; min-height: 260px !important; }
+    .cat.tall { grid-row: auto; }
+    .cat.full { flex-direction: column; align-items: flex-start; }
+  }
+</style>

@@ -1,0 +1,40 @@
+---
+import { hoursData, fmt, todayIndex, currentStatus } from '@/lib/hours';
+import HoursStatusBadge from '@/components/HoursStatusBadge.tsx';
+
+// Server-render the table; today highlighting will rehydrate at request time.
+const today = todayIndex();
+const status = currentStatus();
+---
+<section id="oeffnungszeiten" class="bg-ink text-cream" style="padding: 140px 0;">
+  <div class="max-w-page mx-auto px-8 grid gap-20 items-center" style="grid-template-columns:1fr 1fr;">
+    <div>
+      <div class="eyebrow" style="color: color-mix(in oklab, oklch(0.985 0.012 85) 55%, transparent);">§ 03 — Öffnungszeiten</div>
+      <h2 class="font-display font-normal mt-6" style="font-size:clamp(42px,5.4vw,72px); line-height:1.04; letter-spacing:-0.02em;">
+        Wir freuen uns<br/>auf <em class="italic" style="color: color-mix(in oklab, oklch(0.58 0.12 45) 80%, oklch(0.985 0.012 85));">Ihren</em> Besuch.
+      </h2>
+      <HoursStatusBadge client:idle initialStatus={status} />
+    </div>
+
+    <div class="flex flex-col">
+      {hoursData.map((d, i) => {
+        const isToday = i === today;
+        const times = d.open.length ? d.open.map(([a,b]) => `${fmt(a)} — ${fmt(b)}`).join('  ·  ') : 'Ruhetag';
+        return (
+          <div
+            class={`grid items-baseline gap-6 py-[22px] transition-[padding] duration-500 ease-soft hover:pl-3 ${isToday ? 'today pl-3' : ''}`}
+            style="grid-template-columns:120px 1fr auto; border-bottom: 1px solid color-mix(in oklab, oklch(0.985 0.012 85) 12%, transparent);"
+          >
+            <div class="font-display italic text-2xl">{isToday ? '→ ' : ''}{d.day}</div>
+            <div class="font-mono text-[13px]" style={`letter-spacing:.1em; color: color-mix(in oklab, ${isToday ? 'oklch(0.58 0.12 45)' : 'oklch(0.985 0.012 85)'} 70%, transparent);`}>{times}</div>
+            <div class="font-mono text-[11px] uppercase" style="letter-spacing:.1em; color: color-mix(in oklab, oklch(0.985 0.012 85) 45%, transparent);">{isToday ? 'Heute' : ''}</div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .today { color: color-mix(in oklab, oklch(0.58 0.12 45) 80%, oklch(0.985 0.012 85)); }
+</style>

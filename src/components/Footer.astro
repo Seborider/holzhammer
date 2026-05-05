@@ -1,0 +1,108 @@
+---
+---
+<footer>
+  <div class="ft-inner">
+    <div class="ft-brand">
+      <div class="display">Holzhammer<span class="dot">.</span></div>
+      <div class="tag">Küche · Tisch · Freizeit</div>
+      <p>Ein Familiengeschäft im Chiemgau, geführt mit Überzeugung für gute Dinge und mit Freude an ehrlicher Beratung. Seit 1952.</p>
+    </div>
+    <div class="ft-col">
+      <h5>Sortiment</h5>
+      <a href="#">Küche &amp; Kochen</a>
+      <a href="#">Tisch &amp; Porzellan</a>
+      <a href="#">Grill &amp; Garten</a>
+      <a href="#">Kinderwelt</a>
+      <a href="#">Geschenke</a>
+    </div>
+    <div class="ft-col">
+      <h5>Geschäft</h5>
+      <a href="#geschichte">Über uns</a>
+      <a href="#oeffnungszeiten">Öffnungszeiten</a>
+      <a href="#aktuelles">Aktuelles</a>
+      <a href="#kontakt">Kontakt</a>
+    </div>
+    <div class="ft-col">
+      <h5>Rechtliches</h5>
+      <a href="#">Impressum</a>
+      <a href="#">Datenschutz</a>
+      <a href="#">AGB</a>
+      <a href="#">Cookie-Einstellungen</a>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    <span>© 2026 Holzhammer · Inh. Stefanie Kühberger</span>
+    <span>Rottauer Straße 9 · 83224 Grassau · Bayern</span>
+    <span>Neugestaltung · Konzept-Entwurf</span>
+  </div>
+</footer>
+
+<style>
+  footer {
+    background: oklch(0.22 0.015 60);
+    color: color-mix(in oklab, oklch(0.985 0.012 85) 80%, transparent);
+    padding: 96px 32px 40px;
+  }
+  .ft-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 64px;
+  }
+  .ft-brand .display {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 42px;
+    line-height: 1;
+    color: oklch(0.985 0.012 85);
+  }
+  .ft-brand .display .dot { color: oklch(0.58 0.12 45); }
+  .ft-brand .tag {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10px; letter-spacing: .25em;
+    margin-top: 12px;
+    text-transform: uppercase;
+    color: color-mix(in oklab, oklch(0.985 0.012 85) 55%, transparent);
+  }
+  .ft-brand p {
+    margin-top: 28px;
+    max-width: 360px;
+    line-height: 1.65;
+    font-size: 14px;
+  }
+  .ft-col h5 {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10px; letter-spacing: .22em;
+    text-transform: uppercase;
+    color: color-mix(in oklab, oklch(0.985 0.012 85) 55%, transparent);
+    margin-bottom: 22px;
+    font-weight: 400;
+  }
+  .ft-col a {
+    display: block;
+    padding: 6px 0;
+    font-size: 14px;
+    color: color-mix(in oklab, oklch(0.985 0.012 85) 85%, transparent);
+    transition: color .2s;
+  }
+  .ft-col a:hover { color: oklch(0.58 0.12 45); }
+  .ft-bottom {
+    max-width: 1440px;
+    margin: 64px auto 0;
+    padding-top: 32px;
+    border-top: 1px solid color-mix(in oklab, oklch(0.985 0.012 85) 12%, transparent);
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10px; letter-spacing: .2em;
+    text-transform: uppercase;
+    color: color-mix(in oklab, oklch(0.985 0.012 85) 50%, transparent);
+  }
+  .ft-bottom :global(a):hover { color: oklch(0.985 0.012 85); }
+
+  @media (max-width: 960px) {
+    .ft-inner { grid-template-columns: 1fr 1fr; gap: 40px; }
+  }
+</style>

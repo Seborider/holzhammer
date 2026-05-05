@@ -1,0 +1,85 @@
+---
+---
+<section class="max-w-page mx-auto" style="padding: 140px 32px;">
+  <div class="news reveal">
+    <div>
+      <h3>Unser <em>Brief</em> aus Grassau.</h3>
+      <p>Vier Mal im Jahr: Neuigkeiten, Empfehlungen, kleine Rezepte und unsere Termine. Kein Spam, nur schöne Dinge.</p>
+    </div>
+    <form class="news-form" id="newsletter-form">
+      <div class="news-input">
+        <input type="email" name="email" placeholder="ihre@adresse.de" required />
+        <button type="submit">Anmelden</button>
+      </div>
+      <div class="news-fine">Jederzeit abmeldbar · Datenschutz beachtet</div>
+    </form>
+  </div>
+</section>
+
+<style>
+  .news {
+    padding: 96px 64px;
+    margin-top: 0;
+    background: oklch(0.945 0.018 78);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+    border: 1px solid oklch(0.85 0.02 72);
+  }
+  .news h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 400;
+    font-size: 44px;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+  }
+  .news h3 em { font-style: italic; color: oklch(0.48 0.11 42); }
+  .news p {
+    margin-top: 16px;
+    color: oklch(0.42 0.018 60);
+    max-width: 420px;
+    line-height: 1.65;
+  }
+  .news-form { display: flex; flex-direction: column; gap: 12px; }
+  .news-input {
+    display: flex; align-items: center; gap: 0;
+    border-bottom: 1px solid oklch(0.22 0.015 60);
+    padding: 14px 0;
+  }
+  .news-input input {
+    flex: 1; background: none; border: 0; outline: 0;
+    font: inherit; font-size: 18px;
+    color: oklch(0.22 0.015 60);
+  }
+  .news-input input::placeholder { color: oklch(0.58 0.015 60); }
+  .news-input button {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic; font-size: 18px;
+    color: oklch(0.22 0.015 60);
+    background: none; border: 0; cursor: pointer; padding: 0;
+  }
+  .news-input button::after { content: " →"; }
+  .news-fine {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10px; letter-spacing: .15em; text-transform: uppercase;
+    color: oklch(0.58 0.015 60);
+    margin-top: 14px;
+  }
+
+  @media (max-width: 960px) {
+    .news { grid-template-columns: 1fr; padding: 56px 32px; }
+  }
+</style>
+
+<script>
+  const form = document.getElementById('newsletter-form') as HTMLFormElement | null;
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = form.querySelector('input') as HTMLInputElement | null;
+      if (input) input.value = '';
+      alert('Vielen Dank! (Demo)');
+    });
+  }
+</script>

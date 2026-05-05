@@ -1,0 +1,1067 @@
+<!DOCTYPE html><html data-src-ver="e52667a7" lang="de"><head>
+
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Holzhammer Grassau — Küche · Tisch · Freizeit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&amp;family=Manrope:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:         oklch(0.972 0.012 82);
+    --bg-soft:    oklch(0.945 0.018 78);
+    --bg-warm:    oklch(0.91  0.028 72);
+    --ink:        oklch(0.22  0.015 60);
+    --ink-soft:   oklch(0.42  0.018 60);
+    --ink-mute:   oklch(0.58  0.015 60);
+    --line:       oklch(0.85  0.02 72);
+    --line-soft:  oklch(0.90  0.015 72);
+    --accent:     oklch(0.58  0.12  45);  /* terracotta */
+    --accent-deep:oklch(0.48  0.11  42);
+    --sage:       oklch(0.52  0.045 140);
+    --cream:      oklch(0.985 0.012 85);
+    --stone:      oklch(0.32  0.018 60);
+    --radius: 2px;
+    --ease: cubic-bezier(.2,.7,.2,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--ink);font-family:'Manrope',system-ui,sans-serif;font-weight:400;line-height:1.55;-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+  body{overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  ::selection{background:var(--accent);color:var(--cream)}
+
+  .display{font-family:'Playfair Display', Georgia, serif;font-weight:400;letter-spacing:-0.01em;line-height:1.02}
+  .mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase}
+  .eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink-mute)}
+
+  /* -------------------- TOP BAR (status) -------------------- */
+  .topbar{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:color-mix(in oklab, var(--ink) 95%, transparent);
+    color:var(--cream);
+    font-size:12px;
+    transition:transform .5s var(--ease);
+  }
+  .topbar-inner{
+    max-width:1440px;margin:0 auto;padding:10px 32px;
+    display:flex;align-items:center;justify-content:space-between;gap:24px;
+  }
+  .topbar-left{display:flex;align-items:center;gap:20px}
+  .dot{width:7px;height:7px;border-radius:50%;background:#6bcf8e;box-shadow:0 0 0 4px color-mix(in oklab, #6bcf8e 25%, transparent);animation:pulse 2.2s ease-in-out infinite}
+  .dot.closed{background:#d97757;box-shadow:0 0 0 4px color-mix(in oklab, #d97757 25%, transparent)}
+  @keyframes pulse{50%{box-shadow:0 0 0 7px color-mix(in oklab, #6bcf8e 0%, transparent)}}
+  .topbar a.phone{letter-spacing:.02em}
+  .topbar-right{display:flex;gap:22px;color:color-mix(in oklab, var(--cream) 75%, transparent)}
+
+  /* -------------------- NAV -------------------- */
+  nav.main{
+    position:fixed;top:38px;left:0;right:0;z-index:40;
+    backdrop-filter:blur(14px) saturate(1.3);
+    background:color-mix(in oklab, var(--bg) 72%, transparent);
+    border-bottom:1px solid transparent;
+    transition:background .4s var(--ease), border-color .4s var(--ease), top .5s var(--ease);
+  }
+  nav.main.scrolled{
+    background:color-mix(in oklab, var(--bg) 92%, transparent);
+    border-bottom-color:var(--line);
+  }
+  .nav-inner{
+    max-width:1440px;margin:0 auto;padding:18px 32px;
+    display:flex;align-items:center;justify-content:space-between;gap:32px;
+  }
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand-mark{
+    width:40px;height:40px;border:1.5px solid var(--ink);
+    display:grid;place-items:center;
+    font-family:'Playfair Display',serif;font-style:italic;font-size:22px;
+    transition:transform .6s var(--ease);
+  }
+  .brand:hover .brand-mark{transform:rotate(-6deg)}
+  .brand-name{display:flex;flex-direction:column;line-height:1}
+  .brand-name .bn-1{font-family:'Playfair Display',serif;font-size:20px;letter-spacing:-0.01em}
+  .brand-name .bn-2{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.22em;color:var(--ink-mute);margin-top:4px;text-transform:uppercase}
+  .nav-links{display:flex;gap:28px;font-size:14px}
+  .nav-links a{position:relative;padding:6px 0;color:var(--ink-soft);transition:color .2s}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--accent);transition:width .35s var(--ease)}
+  .nav-links a:hover::after{width:100%}
+  .nav-cta{
+    padding:10px 20px;border:1px solid var(--ink);border-radius:999px;font-size:13px;
+    display:inline-flex;align-items:center;gap:8px;transition:all .3s var(--ease);
+  }
+  .nav-cta:hover{background:var(--ink);color:var(--cream)}
+  .nav-cta svg{width:14px;height:14px}
+
+  /* -------------------- HERO -------------------- */
+  .hero{
+    position:relative;min-height:100vh;padding:180px 32px 80px;
+    max-width:1440px;margin:0 auto;
+    display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:end;
+  }
+  .hero-copy{position:relative;z-index:2}
+  .hero-eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:36px}
+  .hero-eyebrow .line{width:40px;height:1px;background:var(--ink-mute)}
+  .hero h1{
+    font-family:'Playfair Display',serif;font-weight:400;
+    font-size:clamp(56px, 9vw, 132px);line-height:.95;letter-spacing:-0.025em;
+  }
+  .hero h1 .slash{color:var(--accent);font-style:italic;font-weight:400}
+  .hero h1 em{font-style:italic;font-weight:400;color:var(--ink-soft)}
+  .hero-sub{
+    margin-top:40px;max-width:520px;font-size:17px;color:var(--ink-soft);line-height:1.65;
+  }
+  .hero-meta{
+    margin-top:56px;display:flex;gap:40px;flex-wrap:wrap;
+  }
+  .hero-meta .item{display:flex;flex-direction:column;gap:6px}
+  .hero-meta .k{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-mute)}
+  .hero-meta .v{font-family:'Playfair Display',serif;font-size:22px;font-style:italic}
+
+  .hero-visual{position:relative;aspect-ratio:3/4;min-height:520px}
+  .hero-frame{
+    position:absolute;inset:0;overflow:hidden;
+    background:linear-gradient(135deg, var(--bg-warm), var(--bg-soft));
+    border:1px solid var(--line);
+  }
+  .hero-img{
+    position:absolute;inset:-10%;will-change:transform;
+    background:
+      radial-gradient(ellipse at 30% 20%, oklch(0.86 0.05 60) 0%, transparent 55%),
+      radial-gradient(ellipse at 70% 80%, oklch(0.72 0.08 45) 0%, transparent 50%),
+      linear-gradient(160deg, oklch(0.82 0.03 70), oklch(0.62 0.05 50));
+    opacity:.9;
+  }
+  .hero-img::before, .hero-img::after{
+    content:"";position:absolute;
+  }
+  /* Placeholder "photo" illustration of a ceramic vessel scene */
+  .hero-img::before{
+    left:28%;top:30%;width:44%;height:55%;
+    background:oklch(0.92 0.02 75);
+    border-radius:45% 45% 8% 8% / 20% 20% 8% 8%;
+    box-shadow:
+      inset -20px -30px 60px oklch(0.55 0.05 50 / .3),
+      inset 15px 20px 40px oklch(0.99 0 0 / .6),
+      0 40px 80px oklch(0.3 0.05 50 / .2);
+  }
+  .hero-img::after{
+    left:12%;bottom:12%;width:26%;height:30%;
+    background:oklch(0.58 0.1 45);
+    border-radius:50%;
+    box-shadow:inset -8px -12px 30px oklch(0.35 0.1 40 / .5), inset 6px 8px 20px oklch(0.85 0.08 55 / .5);
+  }
+  .hero-ph-tag{
+    position:absolute;left:16px;bottom:16px;z-index:3;
+    font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--ink-mute);background:color-mix(in oklab, var(--cream) 80%, transparent);padding:6px 10px;
+    border:1px solid var(--line);
+  }
+  .hero-badge{
+    position:absolute;top:-28px;right:-28px;z-index:3;
+    width:140px;height:140px;border-radius:50%;border:1px solid var(--ink);
+    display:grid;place-items:center;background:var(--bg);
+    font-family:'Playfair Display',serif;font-style:italic;font-size:15px;text-align:center;line-height:1.2;
+    animation:spin 30s linear infinite;
+  }
+  .hero-badge span{display:block;font-family:'JetBrains Mono',monospace;font-style:normal;font-size:9px;letter-spacing:.2em;margin-top:4px;color:var(--ink-mute)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .hero-badge-inner{animation:spin 30s linear infinite reverse}
+
+  .scroll-hint{
+    position:absolute;left:32px;bottom:40px;z-index:2;
+    display:flex;align-items:center;gap:14px;
+    font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-mute);
+  }
+  .scroll-hint .arr{width:20px;height:1px;background:var(--ink-mute);position:relative;animation:arrMove 2s ease-in-out infinite}
+  @keyframes arrMove{50%{transform:translateX(6px)}}
+
+  /* -------------------- MARQUEE -------------------- */
+  .marquee{
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    overflow:hidden;padding:20px 0;background:var(--bg-soft);
+  }
+  .marquee-track{
+    display:flex;gap:60px;white-space:nowrap;
+    animation:marquee 50s linear infinite;
+    font-family:'Playfair Display',serif;font-size:32px;font-style:italic;
+    color:var(--ink-soft);
+  }
+  .marquee-track span{display:inline-flex;align-items:center;gap:60px}
+  .marquee-track .dot-sep{width:6px;height:6px;background:var(--accent);border-radius:50%;display:inline-block}
+  @keyframes marquee{to{transform:translateX(-50%)}}
+
+  /* -------------------- SECTIONS -------------------- */
+  section{padding:140px 32px;max-width:1440px;margin:0 auto;position:relative}
+  .section-head{display:grid;grid-template-columns:1fr 2fr;gap:56px;margin-bottom:80px;align-items:end}
+  .section-head .lead{font-size:14px;color:var(--ink-mute)}
+  .section-head .lead .num{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.25em;color:var(--accent);display:block;margin-bottom:10px}
+  .section-head h2{
+    font-family:'Playfair Display',serif;font-weight:400;
+    font-size:clamp(42px,5.4vw,76px);line-height:1.02;letter-spacing:-0.02em;
+  }
+  .section-head h2 em{font-style:italic;color:var(--ink-soft)}
+
+  /* -------------------- CATEGORIES -------------------- */
+  .cats{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;background:var(--line-soft)}
+  .cat{
+    grid-column:span 4;background:var(--bg);
+    padding:48px 40px;min-height:380px;
+    display:flex;flex-direction:column;justify-content:space-between;gap:40px;
+    position:relative;overflow:hidden;
+    transition:background .5s var(--ease);cursor:pointer;
+  }
+  .cat:hover{background:var(--bg-soft)}
+  .cat.wide{grid-column:span 8}
+  .cat.tall{grid-row:span 2;min-height:762px}
+  .cat.full{grid-column:span 12;min-height:200px;flex-direction:row;align-items:center;justify-content:space-between}
+  .cat-num{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;color:var(--ink-mute)}
+  .cat-vis{
+    position:absolute;inset:auto -10% -30% auto;width:70%;aspect-ratio:1;
+    border-radius:50%;background:var(--bg-warm);opacity:.6;
+    transition:transform .8s var(--ease);
+  }
+  .cat:hover .cat-vis{transform:scale(1.15) translate(-10%, -10%)}
+  .cat-vis.v-sage{background:color-mix(in oklab, var(--sage) 25%, var(--bg-warm))}
+  .cat-vis.v-terra{background:color-mix(in oklab, var(--accent) 22%, var(--bg-warm))}
+  .cat-title{
+    font-family:'Playfair Display',serif;font-size:38px;line-height:1.05;letter-spacing:-0.01em;
+    position:relative;z-index:2;
+  }
+  .cat-title em{font-style:italic;color:var(--ink-soft)}
+  .cat-desc{font-size:14px;color:var(--ink-soft);max-width:340px;position:relative;z-index:2;line-height:1.6}
+  .cat-tags{display:flex;gap:6px;flex-wrap:wrap;position:relative;z-index:2;margin-top:20px}
+  .cat-tags span{font-size:11px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink-mute)}
+  .cat-arrow{position:relative;z-index:2;display:inline-flex;align-items:center;gap:10px;font-size:13px;margin-top:24px;color:var(--accent-deep)}
+  .cat-arrow svg{width:16px;height:16px;transition:transform .4s var(--ease)}
+  .cat:hover .cat-arrow svg{transform:translateX(6px)}
+
+  .cat.full .cat-title{font-size:28px}
+  .cat.full{background:var(--ink);color:var(--cream)}
+  .cat.full:hover{background:var(--stone)}
+  .cat.full .cat-num, .cat.full .cat-desc{color:color-mix(in oklab, var(--cream) 70%, transparent)}
+  .cat.full .cat-arrow{color:var(--cream)}
+
+  /* -------------------- STORY / ABOUT -------------------- */
+  .story{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+  .story-img{
+    aspect-ratio:4/5;
+    background:linear-gradient(160deg, var(--bg-warm), oklch(0.8 0.04 60));
+    position:relative;overflow:hidden;border:1px solid var(--line);
+  }
+  .story-img::before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      repeating-linear-gradient(45deg, transparent 0 24px, oklch(0.55 0.06 50 / .06) 24px 25px),
+      radial-gradient(ellipse at 50% 60%, oklch(0.6 0.08 45 / .25), transparent 60%);
+  }
+  .story-img-tag{
+    position:absolute;left:16px;bottom:16px;
+    font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--ink-mute);
+  }
+  .story-img-year{
+    position:absolute;right:-30px;top:40px;
+    font-family:'Playfair Display',serif;font-size:180px;font-style:italic;color:oklch(0.45 0.05 50 / .2);
+    line-height:1;
+  }
+  .story-copy h3{
+    font-family:'Playfair Display',serif;font-weight:400;font-size:48px;line-height:1.1;letter-spacing:-0.015em;
+    margin-bottom:32px;
+  }
+  .story-copy h3 em{font-style:italic;color:var(--accent-deep)}
+  .story-copy p{font-size:16px;line-height:1.75;color:var(--ink-soft);margin-bottom:20px;max-width:520px}
+  .story-copy .pull{
+    font-family:'Playfair Display',serif;font-style:italic;font-size:24px;line-height:1.35;
+    color:var(--ink);padding:28px 0 28px 28px;border-left:2px solid var(--accent);margin:32px 0;
+  }
+  .story-signature{display:flex;align-items:center;gap:16px;margin-top:40px}
+  .story-signature .sig{
+    font-family:'Playfair Display',serif;font-style:italic;font-size:28px;
+    transform:rotate(-4deg);color:var(--ink);
+  }
+  .story-signature .sig-meta{font-size:13px;color:var(--ink-mute);line-height:1.4}
+  .story-signature .sig-meta strong{color:var(--ink);font-weight:500;display:block}
+
+  /* -------------------- HOURS -------------------- */
+  .hours-section{background:var(--ink);color:var(--cream);margin:0;max-width:none;padding:140px 0}
+  .hours-wrap{max-width:1440px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+  .hours-left .eyebrow{color:color-mix(in oklab, var(--cream) 55%, transparent)}
+  .hours-left h2{
+    font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(42px,5.4vw,72px);line-height:1.04;letter-spacing:-0.02em;margin-top:24px;
+  }
+  .hours-left h2 em{font-style:italic;color:color-mix(in oklab, var(--accent) 80%, var(--cream))}
+  .hours-status{
+    margin-top:40px;padding:28px;
+    border:1px solid color-mix(in oklab, var(--cream) 15%, transparent);
+    display:flex;align-items:center;gap:20px;
+  }
+  .hours-status .big-dot{width:12px;height:12px;border-radius:50%;background:#6bcf8e;box-shadow:0 0 0 6px color-mix(in oklab, #6bcf8e 20%, transparent)}
+  .hours-status .big-dot.closed{background:#d97757;box-shadow:0 0 0 6px color-mix(in oklab, #d97757 20%, transparent)}
+  .hours-status .label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:color-mix(in oklab, var(--cream) 55%, transparent)}
+  .hours-status .val{font-family:'Playfair Display',serif;font-size:22px;font-style:italic;margin-top:2px}
+
+  .hours-table{display:flex;flex-direction:column}
+  .hours-row{
+    display:grid;grid-template-columns:120px 1fr auto;gap:24px;
+    padding:22px 0;border-bottom:1px solid color-mix(in oklab, var(--cream) 12%, transparent);
+    align-items:baseline;transition:padding-left .4s var(--ease);
+  }
+  .hours-row:hover{padding-left:12px}
+  .hours-row.today{color:color-mix(in oklab, var(--accent) 80%, var(--cream));padding-left:12px}
+  .hours-row.today::before{content:"→ ";margin-right:-16px}
+  .hours-day{font-family:'Playfair Display',serif;font-size:24px;font-style:italic}
+  .hours-times{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.1em;color:color-mix(in oklab, var(--cream) 70%, transparent)}
+  .hours-row.today .hours-times{color:color-mix(in oklab, var(--accent) 70%, var(--cream))}
+  .hours-row .note{font-size:11px;color:color-mix(in oklab, var(--cream) 45%, transparent);font-family:'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase}
+
+  /* -------------------- SHOWCASE (offset grid of items) -------------------- */
+  .showcase{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;}
+  .sc-item{position:relative}
+  .sc-item .ph{
+    aspect-ratio:4/5;background:var(--bg-warm);border:1px solid var(--line);position:relative;overflow:hidden;
+    transition:transform .6s var(--ease);
+  }
+  .sc-item:hover .ph{transform:translateY(-8px)}
+  .sc-item .ph::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(circle at var(--cx, 50%) var(--cy, 55%), var(--shade, oklch(0.72 0.06 50)) 0%, transparent 55%),
+      repeating-linear-gradient(135deg, transparent 0 12px, oklch(0.4 0.03 60 / .04) 12px 13px);
+  }
+  .sc-item .ph-tag{
+    position:absolute;left:12px;bottom:12px;
+    font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--ink-mute);padding:5px 8px;background:color-mix(in oklab, var(--cream) 85%, transparent);border:1px solid var(--line);
+  }
+  .sc-caption{margin-top:16px;display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+  .sc-caption .t{font-family:'Playfair Display',serif;font-size:20px;font-style:italic}
+  .sc-caption .c{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.15em;color:var(--ink-mute);text-transform:uppercase}
+  .sc-desc{margin-top:6px;font-size:13px;color:var(--ink-mute)}
+
+  .sc-1{grid-column:1 / span 5;margin-top:0}
+  .sc-2{grid-column:7 / span 4;margin-top:80px}
+  .sc-3{grid-column:2 / span 4;margin-top:40px}
+  .sc-4{grid-column:7 / span 5;margin-top:0}
+  .sc-5{grid-column:1 / span 4;margin-top:-40px}
+  .sc-6{grid-column:6 / span 3;margin-top:60px}
+  .sc-7{grid-column:10 / span 3;margin-top:120px}
+
+  /* -------------------- EVENTS / AKTUELLES -------------------- */
+  .events{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .event{padding:48px 40px;border-right:1px solid var(--line);position:relative;transition:background .4s var(--ease)}
+  .event:last-child{border-right:0}
+  .event:hover{background:var(--bg-soft)}
+  .event-date{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;color:var(--accent-deep);text-transform:uppercase}
+  .event h4{font-family:'Playfair Display',serif;font-weight:400;font-size:28px;line-height:1.2;margin:16px 0 14px;letter-spacing:-0.01em}
+  .event p{font-size:14px;color:var(--ink-soft);line-height:1.6}
+  .event-link{display:inline-flex;align-items:center;gap:8px;margin-top:24px;font-size:13px}
+  .event-link::after{content:"→";transition:transform .3s var(--ease)}
+  .event:hover .event-link::after{transform:translateX(4px)}
+
+  /* -------------------- CONTACT -------------------- */
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);min-height:560px}
+  .contact-left{padding:64px 56px;display:flex;flex-direction:column;justify-content:space-between}
+  .contact-left h3{font-family:'Playfair Display',serif;font-weight:400;font-size:52px;line-height:1.05;letter-spacing:-0.02em}
+  .contact-left h3 em{font-style:italic;color:var(--accent-deep)}
+  .contact-info{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:48px}
+  .contact-info .cell .lbl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;color:var(--ink-mute);text-transform:uppercase;margin-bottom:8px}
+  .contact-info .cell .val{font-size:16px;line-height:1.5}
+  .contact-info .cell .val a:hover{color:var(--accent-deep)}
+  .contact-cta{margin-top:48px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{
+    padding:14px 24px;border-radius:999px;font-size:13px;letter-spacing:.02em;
+    display:inline-flex;align-items:center;gap:10px;transition:all .3s var(--ease);
+  }
+  .btn svg{width:14px;height:14px}
+  .btn-dark{background:var(--ink);color:var(--cream)}
+  .btn-dark:hover{background:var(--accent-deep)}
+  .btn-ghost{border:1px solid var(--ink)}
+  .btn-ghost:hover{background:var(--ink);color:var(--cream)}
+
+  .contact-right{
+    position:relative;overflow:hidden;
+    background:linear-gradient(160deg, oklch(0.88 0.02 150), oklch(0.78 0.03 140));
+  }
+  .map-ill{
+    position:absolute;inset:0;
+    background-image:
+      linear-gradient(to right, oklch(0.65 0.03 140 / .25) 1px, transparent 1px),
+      linear-gradient(to bottom, oklch(0.65 0.03 140 / .25) 1px, transparent 1px);
+    background-size:60px 60px;
+  }
+  .map-road{
+    position:absolute;background:oklch(0.95 0.015 80);
+  }
+  .map-road.r1{left:10%;top:30%;width:80%;height:14px;transform:rotate(-8deg)}
+  .map-road.r2{left:20%;top:0;width:10px;height:100%;transform:rotate(18deg)}
+  .map-road.r3{left:0;top:60%;width:100%;height:8px}
+  .map-block{
+    position:absolute;background:oklch(0.92 0.02 90);border:1px solid oklch(0.75 0.03 100 / .4);
+  }
+  .map-pin{
+    position:absolute;left:52%;top:46%;transform:translate(-50%,-100%);z-index:3;
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+  }
+  .map-pin .p-dot{
+    width:22px;height:22px;border-radius:50%;background:var(--accent);
+    border:3px solid var(--cream);box-shadow:0 6px 20px oklch(0.3 0.1 45 / .4);
+    animation:bob 3s ease-in-out infinite;
+  }
+  @keyframes bob{50%{transform:translateY(-6px)}}
+  .map-pin .p-ring{
+    position:absolute;top:-6px;width:34px;height:34px;border-radius:50%;
+    border:1.5px solid var(--accent);opacity:.5;animation:ring 2s ease-out infinite;
+  }
+  @keyframes ring{to{transform:scale(2.2);opacity:0}}
+  .map-pin .p-label{
+    background:var(--cream);padding:8px 14px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;
+    border:1px solid var(--line);white-space:nowrap;margin-top:16px;
+  }
+  .map-compass{
+    position:absolute;right:24px;top:24px;width:56px;height:56px;border:1px solid color-mix(in oklab, var(--ink) 40%, transparent);border-radius:50%;
+    display:grid;place-items:center;background:color-mix(in oklab, var(--cream) 70%, transparent);
+    font-family:'Playfair Display',serif;font-style:italic;font-size:20px;
+  }
+
+  /* -------------------- NEWSLETTER -------------------- */
+  .news{
+    padding:96px 64px;margin-top:0;background:var(--bg-soft);
+    display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;border:1px solid var(--line);
+  }
+  .news h3{font-family:'Playfair Display',serif;font-weight:400;font-size:44px;line-height:1.1;letter-spacing:-0.015em}
+  .news h3 em{font-style:italic;color:var(--accent-deep)}
+  .news p{margin-top:16px;color:var(--ink-soft);max-width:420px;line-height:1.65}
+  .news-form{display:flex;flex-direction:column;gap:12px}
+  .news-input{
+    display:flex;align-items:center;gap:0;border-bottom:1px solid var(--ink);padding:14px 0;
+  }
+  .news-input input{flex:1;background:none;border:0;outline:0;font:inherit;font-size:18px;color:var(--ink)}
+  .news-input input::placeholder{color:var(--ink-mute)}
+  .news-input button{font-family:'Playfair Display',serif;font-style:italic;font-size:18px;color:var(--ink)}
+  .news-input button::after{content:" →"}
+  .news-fine{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-mute);margin-top:14px}
+
+  /* -------------------- FOOTER -------------------- */
+  footer{background:var(--ink);color:color-mix(in oklab, var(--cream) 80%, transparent);padding:96px 32px 40px}
+  .ft-inner{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:64px}
+  .ft-brand .display{font-family:'Playfair Display',serif;font-size:42px;line-height:1;color:var(--cream)}
+  .ft-brand .tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.25em;margin-top:12px;text-transform:uppercase;color:color-mix(in oklab, var(--cream) 55%, transparent)}
+  .ft-brand p{margin-top:28px;max-width:360px;line-height:1.65;font-size:14px}
+  .ft-col h5{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:color-mix(in oklab, var(--cream) 55%, transparent);margin-bottom:22px}
+  .ft-col a{display:block;padding:6px 0;font-size:14px;color:color-mix(in oklab, var(--cream) 85%, transparent);transition:color .2s}
+  .ft-col a:hover{color:var(--accent)}
+  .ft-bottom{
+    max-width:1440px;margin:64px auto 0;padding-top:32px;
+    border-top:1px solid color-mix(in oklab, var(--cream) 12%, transparent);
+    display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
+    font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+    color:color-mix(in oklab, var(--cream) 50%, transparent);
+  }
+  .ft-bottom a:hover{color:var(--cream)}
+
+  /* -------------------- SCROLL REVEAL -------------------- */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease), transform .9s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}.reveal.d5{transition-delay:.4s}
+
+  /* -------------------- SIDE YEAR INDICATOR -------------------- */
+  .side-year{
+    position:fixed;left:20px;top:50%;transform:translateY(-50%) rotate(-90deg);transform-origin:left center;
+    font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.3em;color:var(--ink-mute);
+    z-index:30;pointer-events:none;opacity:0;transition:opacity .5s;
+  }
+  .side-year.show{opacity:1}
+  .side-year::after{content:"";display:inline-block;width:30px;height:1px;background:var(--ink-mute);vertical-align:middle;margin-left:14px}
+
+  /* -------------------- PROGRESS BAR -------------------- */
+  .progress{position:fixed;top:0;left:0;height:2px;background:var(--accent);z-index:60;width:0;transition:width .1s linear}
+
+  /* -------------------- RESPONSIVE -------------------- */
+  @media (max-width: 960px){
+    .topbar-right{display:none}
+    .nav-links{display:none}
+    .hero{grid-template-columns:1fr;padding-top:140px}
+    .hero-visual{min-height:400px;aspect-ratio:4/5}
+    .section-head{grid-template-columns:1fr;gap:24px}
+    .cats .cat{grid-column:span 12 !important;min-height:260px !important}
+    .story{grid-template-columns:1fr;gap:40px}
+    .hours-wrap{grid-template-columns:1fr;gap:40px}
+    .showcase{grid-template-columns:repeat(6,1fr)}
+    .sc-1,.sc-2,.sc-3,.sc-4,.sc-5,.sc-6,.sc-7{grid-column:span 6;margin-top:0}
+    .events{grid-template-columns:1fr}
+    .event{border-right:0;border-bottom:1px solid var(--line)}
+    .contact{grid-template-columns:1fr}
+    .contact-left{padding:40px 32px}
+    .contact-right{min-height:360px}
+    .news{grid-template-columns:1fr;padding:56px 32px}
+    .ft-inner{grid-template-columns:1fr 1fr;gap:40px}
+    section{padding:96px 20px}
+  }
+</style>
+</head>
+<body data-cc-id="cc-1" style="cursor: crosshair; background-color: rgb(165, 128, 128); font-family: monospace;">
+
+<div class="progress" id="progress" style="width: 0%;"></div>
+<div class="side-year" id="sideYear">SEIT 1952 · GRASSAU · CHIEMGAU</div>
+
+<!-- TOP BAR -->
+<div class="topbar" id="topbar" style="transform: translateY(0px);">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <span style="display:inline-flex;align-items:center;gap:10px"><span class="dot closed" id="statusDot"></span><span id="statusText">Heute geschlossen — morgen wieder für Sie da</span></span>
+      <a class="phone" href="tel:+4986412242">+49 (0) 8641 · 22 42</a>
+    </div>
+    <div class="topbar-right">
+      <span>Rottauer Straße 9 · 83224 Grassau</span>
+      <a href="mailto:info@holzhammer-grassau.de">info@holzhammer-grassau.de</a>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="main" id="nav" style="top: 38px;">
+  <div class="nav-inner">
+    <a href="#top" class="brand">
+      <div class="brand-mark">H</div>
+      <div class="brand-name">
+        <span class="bn-1">Holzhammer</span>
+        <span class="bn-2">Grassau · seit 1952</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#sortiment">Sortiment</a>
+      <a href="#geschichte">Geschichte</a>
+      <a href="#oeffnungszeiten">Öffnungszeiten</a>
+      <a href="#aktuelles">Aktuelles</a>
+      <a href="#kontakt">Kontakt</a>
+    </div>
+    <a href="#kontakt" class="nav-cta">
+      Besuchen
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"></path></svg>
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="hero-copy">
+    <div class="hero-eyebrow">
+      <span class="line"></span>
+      <span class="eyebrow">Chiemgau · Bayern · seit 1952</span>
+    </div>
+    <h1>
+      Küche<span class="slash"> · </span><em>Tisch</em><br>
+      &amp; Freizeit —<br>
+      <em>mit Herz</em> geführt.
+    </h1>
+    <p class="hero-sub">
+      Zwischen Alpen und Chiemsee finden Sie in unserem Geschäft, was das Zuhause schöner und den Alltag leichter macht. Drei Generationen, eine Adresse, tausend kleine Lieblingsstücke.
+    </p>
+    <div class="hero-meta">
+      <div class="item"><span class="k">Gegründet</span><span class="v">1952</span></div>
+      <div class="item"><span class="k">Sortiment</span><span class="v">≈ 4 200 Artikel</span></div>
+      <div class="item"><span class="k">Inhaberin</span><span class="v">Stefanie Kühberger</span></div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-badge">
+      <div class="hero-badge-inner">
+        Handverlesen<br>im Chiemgau
+        <span>— Est. MCMLII —</span>
+      </div>
+    </div>
+    <div class="hero-frame">
+      <div class="hero-img" id="heroImg" style="transform: translateY(0px) scale(1.05);"></div>
+      <div class="hero-ph-tag">Platzhalter · Schaufenster-Foto</div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span class="arr"></span>
+    <span>Scrollen &amp; entdecken</span>
+  </div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Porzellan <span class="dot-sep"></span> Pfannen <span class="dot-sep"></span> Kaffeemaschinen <span class="dot-sep"></span> Gläser <span class="dot-sep"></span> Besteck <span class="dot-sep"></span> Gartenmöbel <span class="dot-sep"></span> Grills <span class="dot-sep"></span> Kerzen <span class="dot-sep"></span> Brotdosen <span class="dot-sep"></span> Raclette <span class="dot-sep"></span> Stabmixer <span class="dot-sep"></span> Wohnaccessoires <span class="dot-sep"></span></span>
+    <span>Porzellan <span class="dot-sep"></span> Pfannen <span class="dot-sep"></span> Kaffeemaschinen <span class="dot-sep"></span> Gläser <span class="dot-sep"></span> Besteck <span class="dot-sep"></span> Gartenmöbel <span class="dot-sep"></span> Grills <span class="dot-sep"></span> Kerzen <span class="dot-sep"></span> Brotdosen <span class="dot-sep"></span> Raclette <span class="dot-sep"></span> Stabmixer <span class="dot-sep"></span> Wohnaccessoires <span class="dot-sep"></span></span>
+  </div>
+</div>
+
+<!-- SORTIMENT -->
+<section id="sortiment">
+  <div class="section-head">
+    <div class="lead reveal in">
+      <span class="num">§ 01 — Sortiment</span>
+      Drei Welten unter einem Dach. Alles, was eine gute Küche, einen schön gedeckten Tisch und entspannte Stunden im Freien ausmacht.
+    </div>
+    <h2 class="reveal d1 in">
+      Was Sie bei <em>uns</em> finden.
+    </h2>
+  </div>
+
+  <div class="cats">
+    <a class="cat tall reveal in" href="#">
+      <div class="cat-vis v-terra"></div>
+      <div>
+        <div class="cat-num">01 / Küche</div>
+        <h3 class="cat-title">Küche &amp;<br><em>Kochen</em></h3>
+      </div>
+      <div>
+        <p class="cat-desc">Vom Lieblings-Messer bis zum Dampfgarer — Kochwerkzeuge, die ein Leben lang halten.</p>
+        <div class="cat-tags">
+          <span>Pfannen</span><span>Töpfe</span><span>Messer</span><span>Mixer</span><span>Kaffee</span><span>Raclette</span>
+        </div>
+        <span class="cat-arrow">Sortiment ansehen
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"></path></svg>
+        </span>
+      </div>
+    </a>
+
+    <a class="cat wide reveal d1 in" href="#">
+      <div class="cat-vis v-sage"></div>
+      <div>
+        <div class="cat-num">02 / Tisch</div>
+        <h3 class="cat-title">Tisch &amp; <em>Genuss</em></h3>
+      </div>
+      <div>
+        <p class="cat-desc">Porzellan, Glas, Besteck und Tischwäsche — für Sonntage und Werktage, für zwei und für viele.</p>
+        <span class="cat-arrow">Zum Porzellan
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"></path></svg>
+        </span>
+      </div>
+    </a>
+
+    <a class="cat reveal d2 in" href="#">
+      <div class="cat-vis"></div>
+      <div>
+        <div class="cat-num">03 / Freizeit</div>
+        <h3 class="cat-title">Grill &amp; <em>Garten</em></h3>
+      </div>
+      <div>
+        <p class="cat-desc">Gartenmöbel, Grills, Zubehör — für die lange bayerische Sommerabend-Saison.</p>
+        <span class="cat-arrow">Entdecken
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"></path></svg>
+        </span>
+      </div>
+    </a>
+
+    <a class="cat reveal d3 in" href="#">
+      <div class="cat-vis v-terra"></div>
+      <div>
+        <div class="cat-num">04 / Geschenke</div>
+        <h3 class="cat-title"><em>Geschenk-</em><br>ideen</h3>
+      </div>
+      <div>
+        <p class="cat-desc">Hochzeit, Einzug, Geburtstag — wir helfen bei der Auswahl und packen auf Wunsch ein.</p>
+        <span class="cat-arrow">Beratung anfragen
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"></path></svg>
+        </span>
+      </div>
+    </a>
+
+    <a class="cat full reveal d4 in" href="#">
+      <div>
+        <div class="cat-num">05 / Kinder</div>
+        <h3 class="cat-title">Für die Kleinen — <em>Brotdosen, Trinkflaschen, Kindergeschirr.</em></h3>
+      </div>
+      <div>
+        <p class="cat-desc" style="max-width:280px">Schultauglich und schön. Zum Schulanfang auch individuell mit Namen.</p>
+        <span class="cat-arrow">Schulstart 2026
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"></path></svg>
+        </span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- GESCHICHTE -->
+<section id="geschichte">
+  <div class="section-head">
+    <div class="lead reveal in">
+      <span class="num">§ 02 — Geschichte</span>
+      Ein Familiengeschäft, das mit seiner Stadt gewachsen ist.
+    </div>
+    <h2 class="reveal d1 in">
+      Drei Generationen<br>am <em>Kirchplatz.</em>
+    </h2>
+  </div>
+
+  <div class="story">
+    <div class="story-img reveal in">
+      <div class="story-img-year">1952</div>
+      <div class="story-img-tag">Platzhalter · Archivbild aus den 60ern</div>
+    </div>
+
+    <div class="story-copy">
+      <h3 class="reveal in">Vom kleinen Eisenwaren­laden zum <em>Lieblingsgeschäft</em> der Nachbarschaft.</h3>
+      <p class="reveal d1 in">
+        1952 eröffnete Fritz Holzhammer in der Rottauer Straße einen kleinen Laden für Eisen­waren und Elektroartikel. Aus dem Laden wurde ein Geschäft, aus dem Geschäft eine Adresse — und aus der Adresse ein Ort, an dem man einander kennt.
+      </p>
+      <div class="pull reveal d2 in">
+        „Wir verkaufen keine Trends. Wir verkaufen Dinge, die man behält.“
+      </div>
+      <p class="reveal d3 in">
+        Heute führt Stefanie Kühberger das Haus in dritter Generation weiter. Geblieben ist die Beratung auf Augenhöhe, die Freude an guten Dingen — und die Überzeugung, dass ein gut sitzender Kaffee­becher einen Morgen retten kann.
+      </p>
+      <div class="story-signature reveal d4 in">
+        <div class="sig">Stefanie Kühberger</div>
+        <div class="sig-meta"><strong>Stefanie Kühberger</strong>Inhaberin, 3. Generation</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ÖFFNUNGSZEITEN -->
+<section class="hours-section" id="oeffnungszeiten">
+  <div class="hours-wrap">
+    <div class="hours-left">
+      <div class="eyebrow">§ 03 — Öffnungszeiten</div>
+      <h2>Wir freuen uns<br>auf <em>Ihren</em> Besuch.</h2>
+      <div class="hours-status">
+        <span class="big-dot closed" id="bigDot"></span>
+        <div>
+          <div class="label">Aktueller Status</div>
+          <div class="val" id="bigStatus">Heute geschlossen</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hours-table" id="hoursTable">
+      <!-- injected via JS to mark today -->
+    <div class="hours-row">
+      <div class="hours-day">Montag</div>
+      <div class="hours-times">08:30 — 12:30  ·  14:00 — 18:00</div>
+      <div class="note"></div>
+    </div><div class="hours-row">
+      <div class="hours-day">Dienstag</div>
+      <div class="hours-times">08:30 — 12:30  ·  14:00 — 18:00</div>
+      <div class="note"></div>
+    </div><div class="hours-row">
+      <div class="hours-day">Mittwoch</div>
+      <div class="hours-times">08:30 — 12:30  ·  14:00 — 18:00</div>
+      <div class="note"></div>
+    </div><div class="hours-row">
+      <div class="hours-day">Donnerstag</div>
+      <div class="hours-times">08:30 — 12:30  ·  14:00 — 18:00</div>
+      <div class="note"></div>
+    </div><div class="hours-row">
+      <div class="hours-day">Freitag</div>
+      <div class="hours-times">08:30 — 12:30  ·  14:00 — 18:00</div>
+      <div class="note"></div>
+    </div><div class="hours-row today">
+      <div class="hours-day">Samstag</div>
+      <div class="hours-times">08:30 — 12:30</div>
+      <div class="note">Heute</div>
+    </div><div class="hours-row">
+      <div class="hours-day">Sonntag</div>
+      <div class="hours-times">Ruhetag</div>
+      <div class="note"></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- SHOWCASE -->
+<section>
+  <div class="section-head">
+    <div class="lead reveal in">
+      <span class="num">§ 04 — Sortiment im Detail</span>
+      Ein kleiner Blick in unsere Regale. Fotografien einiger Lieblings­stücke aus dem Haus.
+    </div>
+    <h2 class="reveal d1 in">
+      Dinge, die <em>bleiben.</em>
+    </h2>
+  </div>
+
+  <div class="showcase">
+    <div class="sc-item sc-1 reveal in">
+      <div class="ph" style="--cx:40%;--cy:55%;--shade:oklch(0.82 0.04 70)"><div class="ph-tag">Platzhalter · Porzellan-Service</div></div>
+      <div class="sc-caption"><span class="t">Feines Porzellan</span><span class="c">Tisch</span></div>
+      <div class="sc-desc">Kaffee-, Speise- und Frühstücksservice — von klassisch bis modern.</div>
+    </div>
+    <div class="sc-item sc-2 reveal d1 in">
+      <div class="ph" style="--cx:60%;--cy:40%;--shade:oklch(0.55 0.08 45)"><div class="ph-tag">Platzhalter · Kupferpfanne</div></div>
+      <div class="sc-caption"><span class="t">Gusspfannen</span><span class="c">Küche</span></div>
+      <div class="sc-desc">Schmiedeeisen, Guss, Kupfer. Wir beraten bei der Wahl fürs Leben.</div>
+    </div>
+    <div class="sc-item sc-3 reveal d2 in">
+      <div class="ph" style="--cx:30%;--cy:65%;--shade:oklch(0.72 0.05 140)"><div class="ph-tag">Platzhalter · Karaffen &amp; Gläser</div></div>
+      <div class="sc-caption"><span class="t">Gläser &amp; Karaffen</span><span class="c">Tisch</span></div>
+      <div class="sc-desc">Sekt, Wein, Wasser — für jeden Anlass das passende Glas.</div>
+    </div>
+    <div class="sc-item sc-4 reveal d3 in">
+      <div class="ph" style="--cx:55%;--cy:50%;--shade:oklch(0.45 0.04 60)"><div class="ph-tag">Platzhalter · Grill &amp; Outdoor</div></div>
+      <div class="sc-caption"><span class="t">Grill &amp; Garten</span><span class="c">Freizeit</span></div>
+      <div class="sc-desc">Kugelgrills, Zubehör, Thermometer — für den perfekten Sonntags-Braten.</div>
+    </div>
+    <div class="sc-item sc-5 reveal d2 in">
+      <div class="ph" style="--cx:50%;--cy:45%;--shade:oklch(0.85 0.03 80)"><div class="ph-tag">Platzhalter · Kerzen &amp; Deko</div></div>
+      <div class="sc-caption"><span class="t">Wohn-Accessoires</span><span class="c">Deko</span></div>
+      <div class="sc-desc">Kerzen, Bilder, Spiegel und die kleinen Dinge, die ein Zuhause machen.</div>
+    </div>
+    <div class="sc-item sc-6 reveal d3 in">
+      <div class="ph" style="--cx:40%;--cy:60%;--shade:oklch(0.68 0.1 45)"><div class="ph-tag">Platzhalter · Kaffeemaschine</div></div>
+      <div class="sc-caption"><span class="t">Kaffeewelt</span><span class="c">Küche</span></div>
+      <div class="sc-desc">Vom Handfilter bis zum Vollautomaten. Probieren vor Ort möglich.</div>
+    </div>
+    <div class="sc-item sc-7 reveal d4 in">
+      <div class="ph" style="--cx:50%;--cy:50%;--shade:oklch(0.6 0.06 140)"><div class="ph-tag">Platzhalter · Schulbedarf</div></div>
+      <div class="sc-caption"><span class="t">Brotdosen</span><span class="c">Kinder</span></div>
+      <div class="sc-desc">Auslaufsicher, schön gestaltet, schultauglich.</div>
+    </div>
+  </div>
+</section>
+
+<!-- AKTUELLES -->
+<section id="aktuelles">
+  <div class="section-head">
+    <div class="lead reveal">
+      <span class="num">§ 05 — Aktuelles</span>
+      Neuigkeiten, Termine und kleine Geschichten aus dem Haus.
+    </div>
+    <h2 class="reveal d1">
+      Aktuelles im <em>Geschäft.</em>
+    </h2>
+  </div>
+
+  <div class="events">
+    <article class="event reveal">
+      <div class="event-date">Mai 2026 · Termin</div>
+      <h4>Hausmesse<br>„Grillen &amp; Genießen“</h4>
+      <p>Am Samstag, 9. Mai, zeigen wir unsere neuen Kugelgrills und Pfannen live vor dem Geschäft. Probieren ausdrücklich erwünscht.</p>
+      <a href="#" class="event-link">Mehr erfahren</a>
+    </article>
+    <article class="event reveal d1">
+      <div class="event-date">Laufend · Service</div>
+      <h4>Hochzeits- &amp; Einzugs­tisch</h4>
+      <p>Geschenkliste anlegen, Freude teilen. Wir führen den Tisch diskret und informieren, was bereits ausgewählt wurde.</p>
+      <a href="#" class="event-link">Tisch anlegen</a>
+    </article>
+    <article class="event reveal d2">
+      <div class="event-date">Saisonal · Hinweis</div>
+      <h4>Grassauer<br>Kirchweih</h4>
+      <p>Zur Kirchweih gelten besondere Öffnungszeiten. Samstag 8:30 – 12:30 Uhr, sonst geschlossen. Wir freuen uns auf Sie.</p>
+      <a href="#" class="event-link">Alle Termine</a>
+    </article>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section id="kontakt">
+  <div class="section-head">
+    <div class="lead reveal">
+      <span class="num">§ 06 — Kontakt</span>
+      Am einfachsten ist ein kurzer Anruf oder der Weg in die Rottauer Straße.
+    </div>
+    <h2 class="reveal d1">
+      Kommen Sie <em>vorbei.</em>
+    </h2>
+  </div>
+
+  <div class="contact reveal">
+    <div class="contact-left">
+      <div>
+        <h3>Rottauer Straße 9<br><em>83224 Grassau</em></h3>
+
+        <div class="contact-info">
+          <div class="cell">
+            <div class="lbl">Telefon</div>
+            <div class="val"><a href="tel:+4986412242">+49 (0) 8641 · 22 42</a></div>
+          </div>
+          <div class="cell">
+            <div class="lbl">E-Mail</div>
+            <div class="val"><a href="mailto:info@holzhammer-grassau.de">info@holzhammer-grassau.de</a></div>
+          </div>
+          <div class="cell">
+            <div class="lbl">Fax</div>
+            <div class="val">08641 · 95 50 09</div>
+          </div>
+          <div class="cell">
+            <div class="lbl">Anfahrt</div>
+            <div class="val">2 Min. vom Marienplatz<br><span class="mono" style="color:var(--ink-mute)">Parkplätze vor dem Haus</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-cta">
+        <a href="https://maps.google.com/?q=Rottauer+Straße+9+83224+Grassau" target="_blank" rel="noopener" class="btn btn-dark">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 14s5-5.5 5-9a5 5 0 10-10 0c0 3.5 5 9 5 9z"></path><circle cx="8" cy="5" r="2"></circle></svg>
+          Route planen
+        </a>
+        <a href="tel:+4986412242" class="btn btn-ghost">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3l3 1 1 3-2 1a8 8 0 004 4l1-2 3 1 1 3a1 1 0 01-1 1 12 12 0 01-12-12 1 1 0 011-1z"></path></svg>
+          Anrufen
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-right">
+      <div class="map-ill"></div>
+      <div class="map-road r1"></div>
+      <div class="map-road r2"></div>
+      <div class="map-road r3"></div>
+      <div class="map-block" style="left:20%;top:15%;width:18%;height:14%"></div>
+      <div class="map-block" style="left:55%;top:12%;width:22%;height:18%"></div>
+      <div class="map-block" style="left:12%;top:70%;width:16%;height:16%"></div>
+      <div class="map-block" style="left:70%;top:68%;width:20%;height:20%"></div>
+      <div class="map-block" style="left:42%;top:55%;width:18%;height:12%"></div>
+      <div class="map-pin">
+        <span class="p-ring"></span>
+        <span class="p-dot"></span>
+        <span class="p-label">Holzhammer · Rottauer Str. 9</span>
+      </div>
+      <div class="map-compass">N</div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section>
+  <div class="news reveal">
+    <div>
+      <h3>Unser <em>Brief</em> aus Grassau.</h3>
+      <p>Vier Mal im Jahr: Neuigkeiten, Empfehlungen, kleine Rezepte und unsere Termine. Kein Spam, nur schöne Dinge.</p>
+    </div>
+    <form class="news-form" onsubmit="event.preventDefault(); this.querySelector('input').value=''; alert('Vielen Dank! (Demo)')">
+      <div class="news-input">
+        <input type="email" placeholder="ihre@adresse.de" required="">
+        <button type="submit">Anmelden</button>
+      </div>
+      <div class="news-fine">Jederzeit abmeldbar · Datenschutz beachtet</div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-inner">
+    <div class="ft-brand">
+      <div class="display">Holzhammer<span style="color:var(--accent)">.</span></div>
+      <div class="tag">Küche · Tisch · Freizeit</div>
+      <p>Ein Familiengeschäft im Chiemgau, geführt mit Überzeugung für gute Dinge und mit Freude an ehrlicher Beratung. Seit 1952.</p>
+    </div>
+    <div class="ft-col">
+      <h5>Sortiment</h5>
+      <a href="#">Küche &amp; Kochen</a>
+      <a href="#">Tisch &amp; Porzellan</a>
+      <a href="#">Grill &amp; Garten</a>
+      <a href="#">Kinderwelt</a>
+      <a href="#">Geschenke</a>
+    </div>
+    <div class="ft-col">
+      <h5>Geschäft</h5>
+      <a href="#geschichte">Über uns</a>
+      <a href="#oeffnungszeiten">Öffnungszeiten</a>
+      <a href="#aktuelles">Aktuelles</a>
+      <a href="#kontakt">Kontakt</a>
+    </div>
+    <div class="ft-col">
+      <h5>Rechtliches</h5>
+      <a href="#">Impressum</a>
+      <a href="#">Datenschutz</a>
+      <a href="#">AGB</a>
+      <a href="#">Cookie-Einstellungen</a>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    <span>© 2026 Holzhammer · Inh. Stefanie Kühberger</span>
+    <span>Rottauer Straße 9 · 83224 Grassau · Bayern</span>
+    <span>Neugestaltung · Konzept-Entwurf</span>
+  </div>
+</footer>
+
+<script>
+  // -------- reveal on scroll --------
+  const io = new IntersectionObserver(entries=>{
+    for (const e of entries){
+      if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    }
+  }, {threshold:.12, rootMargin:'0px 0px -60px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // -------- nav + topbar scrolled state + progress + side-year --------
+  const nav = document.getElementById('nav');
+  const topbar = document.getElementById('topbar');
+  const prog = document.getElementById('progress');
+  const sideYear = document.getElementById('sideYear');
+  let lastY = 0;
+  function onScroll(){
+    const y = window.scrollY;
+    nav.classList.toggle('scrolled', y > 40);
+    // hide topbar on scroll down, show on scroll up
+    if (y > 140 && y > lastY){ topbar.style.transform = 'translateY(-100%)'; nav.style.top='0'; }
+    else { topbar.style.transform = 'translateY(0)'; nav.style.top='38px'; }
+    lastY = y;
+    const max = document.body.scrollHeight - window.innerHeight;
+    prog.style.width = (y/max*100)+'%';
+    sideYear.classList.toggle('show', y > window.innerHeight*0.6 && y < max - 400);
+    // parallax hero
+    const heroImg = document.getElementById('heroImg');
+    if (heroImg && y < window.innerHeight*1.2){
+      heroImg.style.transform = `translateY(${y*0.18}px) scale(1.05)`;
+    }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // -------- Hours (marks today, live open/closed) --------
+  const hoursData = [
+    {day:'Montag',     open:[[8.5,12.5],[14,18]]},
+    {day:'Dienstag',   open:[[8.5,12.5],[14,18]]},
+    {day:'Mittwoch',   open:[[8.5,12.5],[14,18]]},
+    {day:'Donnerstag', open:[[8.5,12.5],[14,18]]},
+    {day:'Freitag',    open:[[8.5,12.5],[14,18]]},
+    {day:'Samstag',    open:[[8.5,12.5]]},
+    {day:'Sonntag',    open:[]},
+  ];
+  const fmt = h => {
+    const hh = Math.floor(h); const mm = Math.round((h-hh)*60);
+    return String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0');
+  };
+  const table = document.getElementById('hoursTable');
+  const now = new Date();
+  const jsDay = now.getDay(); // 0 = Sun
+  const todayIdx = jsDay === 0 ? 6 : jsDay - 1;
+  const nowH = now.getHours() + now.getMinutes()/60;
+  const todayOpen = hoursData[todayIdx].open.some(([a,b])=> nowH>=a && nowH<b);
+  hoursData.forEach((d,i)=>{
+    const row = document.createElement('div');
+    row.className = 'hours-row' + (i===todayIdx ? ' today' : '');
+    const times = d.open.length ? d.open.map(([a,b])=>fmt(a)+' — '+fmt(b)).join('  ·  ') : 'Ruhetag';
+    const note = i===todayIdx ? (todayOpen ? 'Heute geöffnet' : 'Heute') : '';
+    row.innerHTML = `
+      <div class="hours-day">${d.day}</div>
+      <div class="hours-times">${times}</div>
+      <div class="note">${note}</div>
+    `;
+    table.appendChild(row);
+  });
+
+  // status on top bar + hours block
+  function setStatus(){
+    const n = new Date();
+    const jd = n.getDay(); const idx = jd===0?6:jd-1;
+    const h = n.getHours() + n.getMinutes()/60;
+    const slots = hoursData[idx].open;
+    const cur = slots.find(([a,b])=>h>=a && h<b);
+    const next = slots.find(([a])=>a>h);
+    let label='Geschlossen', sub='', open=false;
+    if (cur){ label='Jetzt geöffnet'; sub='schließt um '+fmt(cur[1]); open=true; }
+    else if (next){ label='Derzeit geschlossen'; sub='öffnet um '+fmt(next[0]); }
+    else { label='Heute geschlossen'; sub='morgen wieder für Sie da'; }
+    const dot = document.getElementById('statusDot'); dot.classList.toggle('closed', !open);
+    document.getElementById('statusText').textContent = open ? (label+' · '+sub) : (label+' — '+sub);
+    const big = document.getElementById('bigDot'); big.classList.toggle('closed', !open);
+    document.getElementById('bigStatus').textContent = open ? label + ' — ' + sub : label;
+  }
+  setStatus();
+</script>
+
+
+</body></html>

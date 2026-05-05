@@ -1,0 +1,92 @@
+---
+const events = [
+  {
+    date: 'Mai 2026 · Termin',
+    title: 'Hausmesse<br/>„Grillen & Genießen"',
+    body: 'Am Samstag, 9. Mai, zeigen wir unsere neuen Kugelgrills und Pfannen live vor dem Geschäft. Probieren ausdrücklich erwünscht.',
+    link: 'Mehr erfahren',
+  },
+  {
+    date: 'Laufend · Service',
+    title: 'Hochzeits- &amp; Einzugstisch',
+    body: 'Geschenkliste anlegen, Freude teilen. Wir führen den Tisch diskret und informieren, was bereits ausgewählt wurde.',
+    link: 'Tisch anlegen',
+  },
+  {
+    date: 'Saisonal · Hinweis',
+    title: 'Grassauer<br/>Kirchweih',
+    body: 'Zur Kirchweih gelten besondere Öffnungszeiten. Samstag 8:30 – 12:30 Uhr, sonst geschlossen. Wir freuen uns auf Sie.',
+    link: 'Alle Termine',
+  },
+];
+---
+<section id="aktuelles" class="max-w-page mx-auto" style="padding: 140px 32px;">
+  <div class="section-head">
+    <div class="lead reveal">
+      <span class="num">§ 05 — Aktuelles</span>
+      Neuigkeiten, Termine und kleine Geschichten aus dem Haus.
+    </div>
+    <h2 class="reveal d1">
+      Aktuelles im <em>Geschäft.</em>
+    </h2>
+  </div>
+
+  <div class="events">
+    {events.map((e, i) => (
+      <article class={`event reveal ${i === 1 ? 'd1' : i === 2 ? 'd2' : ''}`}>
+        <div class="event-date">{e.date}</div>
+        <h4 set:html={e.title}></h4>
+        <p>{e.body}</p>
+        <a href="#" class="event-link">{e.link}</a>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .events {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid oklch(0.85 0.02 72);
+    border-bottom: 1px solid oklch(0.85 0.02 72);
+  }
+  .event {
+    padding: 48px 40px;
+    border-right: 1px solid oklch(0.85 0.02 72);
+    position: relative;
+    transition: background .4s cubic-bezier(.2,.7,.2,1);
+  }
+  .event:last-child { border-right: 0; }
+  .event:hover { background: oklch(0.945 0.018 78); }
+  .event-date {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px; letter-spacing: .2em;
+    color: oklch(0.48 0.11 42); text-transform: uppercase;
+  }
+  .event h4 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 400; font-size: 28px;
+    line-height: 1.2; margin: 16px 0 14px;
+    letter-spacing: -0.01em;
+  }
+  .event p {
+    font-size: 14px; color: oklch(0.42 0.018 60);
+    line-height: 1.6;
+  }
+  .event-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 24px; font-size: 13px;
+  }
+  .event-link::after {
+    content: "→";
+    transition: transform .3s cubic-bezier(.2,.7,.2,1);
+  }
+  .event:hover .event-link::after { transform: translateX(4px); }
+
+  @media (max-width: 960px) {
+    .events { grid-template-columns: 1fr; }
+    .event { border-right: 0; border-bottom: 1px solid oklch(0.85 0.02 72); }
+    .event:last-child { border-bottom: 0; }
+  }
+</style>

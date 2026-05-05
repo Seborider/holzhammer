@@ -1,0 +1,53 @@
+---
+import NavBehavior from '@/components/NavBehavior.tsx';
+import StatusPill from '@/components/StatusPill.tsx';
+---
+<div id="topbar" class="fixed top-0 inset-x-0 z-50 text-cream text-[12px] transition-transform duration-500 ease-soft" style="background: color-mix(in oklab, oklch(0.22 0.015 60) 95%, transparent);">
+  <div class="max-w-page mx-auto px-8 py-2.5 flex items-center justify-between gap-6">
+    <div class="flex items-center gap-5">
+      <StatusPill client:idle />
+      <a href="tel:+4986412242" class="tracking-[.02em]">+49 (0) 8641 · 22 42</a>
+    </div>
+    <div class="hidden md:flex gap-6 opacity-75">
+      <span>Rottauer Straße 9 · 83224 Grassau</span>
+      <a href="mailto:info@holzhammer-grassau.de">info@holzhammer-grassau.de</a>
+    </div>
+  </div>
+</div>
+
+<nav id="nav" class="fixed left-0 right-0 z-40 transition-all duration-500 ease-soft" style="top: 38px; backdrop-filter: blur(14px) saturate(1.3); background: color-mix(in oklab, oklch(0.972 0.012 82) 72%, transparent); border-bottom: 1px solid transparent;">
+  <div class="max-w-page mx-auto px-8 py-[18px] flex items-center justify-between gap-8">
+    <a href="#top" class="flex items-center gap-3.5 group">
+      <div class="w-10 h-10 grid place-items-center border-[1.5px] border-ink font-display italic text-[22px] transition-transform duration-700 ease-soft group-hover:-rotate-6">H</div>
+      <div class="flex flex-col leading-none">
+        <span class="font-display text-[20px] tracking-[-0.01em]">Holzhammer</span>
+        <span class="font-mono text-[9px] uppercase text-ink-mute mt-1" style="letter-spacing:0.22em">Grassau · seit 1952</span>
+      </div>
+    </a>
+    <div class="hidden md:flex gap-7 text-sm">
+      {['Sortiment','Geschichte','Öffnungszeiten','Aktuelles','Kontakt'].map((l) => (
+        <a href={`#${l.toLowerCase().replace('ö','oe').replace('ü','ue')}`} class="nav-link relative py-1.5 text-ink-soft hover:text-ink transition-colors">{l}</a>
+      ))}
+    </div>
+    <a href="#kontakt" class="px-5 py-2.5 border border-ink rounded-full text-[13px] inline-flex items-center gap-2 transition-all duration-300 ease-soft hover:bg-ink hover:text-cream">
+      Besuchen
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" class="w-3.5 h-3.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+    </a>
+  </div>
+</nav>
+
+<NavBehavior client:idle />
+
+<style>
+  .nav-link::after {
+    content: "";
+    position: absolute; left: 0; bottom: 0; height: 1px; width: 0;
+    background: oklch(0.58 0.12 45);
+    transition: width .35s cubic-bezier(.2,.7,.2,1);
+  }
+  .nav-link:hover::after { width: 100%; }
+  :global(#nav.scrolled) {
+    background: color-mix(in oklab, oklch(0.972 0.012 82) 92%, transparent) !important;
+    border-bottom-color: oklch(0.85 0.02 72) !important;
+  }
+</style>

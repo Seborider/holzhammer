@@ -1,0 +1,27 @@
+---
+import '@/styles/global.css';
+import ScrollProgress from '@/components/primitives/ScrollProgress.tsx';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = 'Holzhammer Grassau — Küche · Tisch · Freizeit',
+  description = 'Familiengeschäft im Chiemgau seit 1952. Küche, Tisch und Freizeit.',
+} = Astro.props;
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" />
+  </head>
+  <body>
+    <ScrollProgress client:idle />
+    <slot />
+  </body>
+</html>
